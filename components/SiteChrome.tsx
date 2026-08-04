@@ -10,7 +10,7 @@ const labels = {
     contact: "문의",
     admin: "글쓰기",
     language: "English",
-    footer: "Ash의 프로젝트와 생각을 기록하는 독립 공간",
+    footer: "Ash, 그는 과연 누구인가",
   },
   en: {
     home: "Home",
@@ -19,7 +19,7 @@ const labels = {
     contact: "Contact",
     admin: "Write",
     language: "한국어",
-    footer: "An independent space for Ash's projects and ideas",
+    footer: "Ash, who da f is he",
   },
 };
 
