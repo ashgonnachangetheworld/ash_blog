@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.generated/
+public/generated-assets/
+*.tsbuildinfo
+.vercel/
+.env*
+!.env.example
+npm-debug.log*

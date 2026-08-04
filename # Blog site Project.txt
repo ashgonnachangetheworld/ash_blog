@@ -1,0 +1,10 @@
+# Blog site Project
+
+## what i want: 
+- A blog (personal site) to upload what i want. but i hate typing stuff myself so i want the site to function like this: i upload json file and the site renders the json into HTML/PDF/ or whatever is adequate type. so site is basically a rendered player of the json file.
+- site should be independent, not a part of naver blog or smth like that.
+- design to be chic and modern. benchmark Apple design.
+- want blog to be interactive: like click smth and extra info pops up or smth like that.
+- contents of blog will be mostly promotional content on edu service or the teacher of that service (me.)
+
+## ask anything u need to know before finalizing your plan.

@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { assertSafeRelative, validatePost } from "../scripts/compile-content.mjs";
+
+const basePost = () => ({
+  schemaVersion: 1,
+  postId: "test-post",
+  slug: "test-post",
+  publishedAt: "2026-08-04",
+  author: "Teacher",
+  category: "education",
+  tags: [],
+  locales: { ko: { title: "제목", summary: "요약", sections: [] } },
+});
+
+test("accepts a post with only one locale", () => {
+  assert.equal(validatePost(basePost(), "fixture").postId, "test-post");
+});
+
+test("rejects a post without localized content", () => {
+  const post = basePost(); post.locales = {};
+  assert.throws(() => validatePost(post, "fixture"), /at least one/);
+});
+
+test("rejects unsafe CTA protocols", () => {
+  const post = basePost();
+  post.locales.ko.sections.push({ type: "cta", label: "Bad", href: "javascript:alert(1)" });
+  assert.throws(() => validatePost(post, "fixture"), /unsafe CTA URL/);
+});
+
+test("rejects path traversal and absolute paths", () => {
+  assert.throws(() => assertSafeRelative("../secret.txt", "asset"), /unsafe/);
+  assert.throws(() => assertSafeRelative("C:\\secret.txt", "asset"), /unsafe/);
+  assert.doesNotThrow(() => assertSafeRelative("assets/photo.webp", "asset"));
+});
+

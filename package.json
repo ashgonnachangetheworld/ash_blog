@@ -1,0 +1,36 @@
+{
+  "name": "toplus-json-blog",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "content:validate": "node scripts/compile-content.mjs --check",
+    "content:build": "node scripts/compile-content.mjs",
+    "predev": "npm run content:build",
+    "dev": "next dev",
+    "prebuild": "npm run content:build",
+    "build": "next build",
+    "build:webpack": "npm run content:build && next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.5.0",
+    "adm-zip": "^0.6.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.9.0"
+  }
+}
