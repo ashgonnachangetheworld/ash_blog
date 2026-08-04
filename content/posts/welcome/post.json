@@ -29,14 +29,14 @@
       "summary": "ah oui de n'importe quoi mec",
       "seoDescription": "ta gueule s'il te plait.",
       "sections": [
-        { "type": "lead", "text": "A great lesson keeps working inside a student long after the explanation ends." },
-        { "type": "heading", "level": 2, "text": "Three standards for every class" },
+        { "type": "lead", "text": "A great lesson keeps working inside a student long after the explanation ends??????????" },
+        { "type": "heading", "level": 2, "text": "Three standards for every class??????????" },
         { "type": "accordion", "items": [
-          { "title": "Clear goals", "content": "Students understand what they are learning and where they can use it." },
-          { "title": "Immediate feedback", "content": "Small errors become clear next steps instead of lasting habits." },
-          { "title": "Visible growth", "content": "We track the process of change, not only the final result." }
+          { "title": "Clear goals", "content": "Students understand what they are learning and where they can use it??????????" },
+          { "title": "Immediate feedback", "content": "Small errors become clear next steps instead of lasting habits??????????" },
+          { "title": "Visible growth", "content": "We track the process of change, not only the final result??????????" }
         ]},
-        { "type": "callout", "tone": "accent", "title": "Talk with us", "text": "Let’s find a learning direction that fits the student." },
+        { "type": "callout", "tone": "accent", "title": "Contact us", "text": "Let’s go to the park i wanna." },
         { "type": "cta", "label": "Get in touch", "href": "/en/contact" }
       ]
     }
