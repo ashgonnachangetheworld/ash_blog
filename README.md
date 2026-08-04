@@ -1,6 +1,6 @@
 # Ash Blog
 
-A static-first promotional blog whose source of truth is versioned JSON. It renders Korean and English posts, interactive content sections, search, SEO metadata, RSS, and print-ready pages without a database or CMS.
+A category-based JSON blog with GitHub-authenticated authoring, bilingual posts, interactive sections, contact email delivery, search, SEO, RSS, and print-ready pages.
 
 ## Start locally
 
@@ -14,13 +14,22 @@ Set `NEXT_PUBLIC_SITE_URL` to a custom production origin when available. Without
 
 ## Content workflow
 
-1. Create an expanded package in `content/posts/<post-id>/`, or add a ZIP to `content/packages/`.
+1. Create an expanded package in `content/posts/<post-id>/`, add a ZIP to `content/packages/`, or sign in at `/ko/admin` and upload JSON.
 2. Run `npm run content:validate`.
 3. Preview with `npm run dev`.
 4. Commit and push. Vercel runs the production build and publishes the post.
 5. Revert the commit to roll back or unpublish it.
 
-The compiler rejects missing locales, duplicate IDs/slugs, invalid section types, unsafe URLs and paths, missing or unsupported assets, packages over 50 MB, and assets over 15 MB. Generated content and hashed assets are intentionally ignored by Git.
+Each post sets `categoryPath`, which must match a category path in `content/site.json`. The canonical post schema is [`content/post.schema.json`](content/post.schema.json). The compiler rejects unknown categories, duplicate IDs/routes, invalid section types, unsafe URLs and paths, missing or unsupported assets, packages over 50 MB, and assets over 15 MB.
+
+## Admin and contact setup
+
+Copy `.env.example` and configure GitHub OAuth, an allowlist of GitHub author usernames, a fine-grained GitHub token with Contents write access to this repository, and Resend. Never commit real values.
+
+- GitHub OAuth callback: `<production-origin>/api/auth/callback`
+- Author allowlist: `ADMIN_GITHUB_LOGINS=user-one,user-two`
+- Contact recipient: `CONTACT_TO_EMAIL`
+- Canonical origin: `NEXT_PUBLIC_SITE_URL`
 
 ## Quality checks
 

@@ -1,5 +1,5 @@
 {
-  "name": "TOPLUS English",
+  "name": "Ash Blog",
   "tagline": {
     "ko": "배움이 달라지는 순간을 기록합니다.",
     "en": "Stories about moments that change how we learn."
@@ -8,10 +8,15 @@
     "ko": "교육 서비스와 수업의 실제 변화를 소개하는 독립 공간입니다.",
     "en": "An independent space for education services and meaningful classroom change."
   },
-  "accentColor": "#2563eb",
+  "accentColor": "#5b5cf0",
   "logo": "/brand-mark.svg",
-  "socialLinks": [
-    { "label": "Email", "href": "mailto:ashsoohyung.kim@gmail.com" }
+  "categories": [
+    { "path": "education", "label": { "ko": "교육", "en": "Education" } },
+    { "path": "projects", "label": { "ko": "프로젝트", "en": "Projects" } },
+    { "path": "notes", "label": { "ko": "생각과 기록", "en": "Notes" } }
   ],
-  "defaultCta": { "label": { "ko": "상담 문의", "en": "Get in touch" }, "href": "mailto:ashsoohyung.kim@gmail.com" }
+  "socialLinks": [
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "defaultCta": { "label": { "ko": "문의하기", "en": "Get in touch" }, "href": "/contact" }
 }

@@ -24,7 +24,7 @@ function matchesSignature(data, extension) {
 }
 
 export function assertSafeRelative(value, label) {
-  if (typeof value !== "string" || !value || path.isAbsolute(value) || value.split(/[\\/]/).includes("..")) {
+  if (typeof value !== "string" || !value || path.isAbsolute(value) || /^[a-zA-Z]:[\\/]/.test(value) || value.split(/[\\/]/).includes("..")) {
     throw new Error(`${label}: unsafe relative path`);
   }
 }
@@ -33,10 +33,11 @@ export function validatePost(post, source) {
   const fail = (message) => { throw new Error(`${source}: ${message}`); };
   if (!post || typeof post !== "object") fail("post.json must contain an object");
   if (post.schemaVersion !== 1) fail("schemaVersion must be 1");
-  for (const key of ["postId", "slug", "publishedAt", "author", "category"]) {
+  for (const key of ["postId", "slug", "publishedAt", "author", "categoryPath"]) {
     if (typeof post[key] !== "string" || !post[key].trim()) fail(`${key} is required`);
   }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug)) fail("slug must be lowercase kebab-case");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.categoryPath)) fail("categoryPath must be lowercase kebab-case");
   if (!Array.isArray(post.tags)) fail("tags must be an array");
   const present = ["ko", "en"].filter((locale) => post.locales?.[locale]);
   if (!present.length) fail("at least one of locales.ko or locales.en is required");
@@ -46,7 +47,7 @@ export function validatePost(post, source) {
     item.sections.forEach((section, index) => {
       const allowed = ["lead", "paragraph", "heading", "image", "gallery", "accordion", "tabs", "comparison", "callout", "quote", "divider", "cta"];
       if (!allowed.includes(section.type)) fail(`${locale}.sections[${index}] has unknown type`);
-      if (section.type === "cta" && !/^(https?:\/\/|mailto:|tel:)/.test(section.href)) fail(`${locale}.sections[${index}] has unsafe CTA URL`);
+      if (section.type === "cta" && !/^(https?:\/\/|mailto:|tel:|\/(?!\/))/.test(section.href)) fail(`${locale}.sections[${index}] has unsafe CTA URL`);
     });
   }
   return post;
@@ -142,13 +143,23 @@ export function compile() {
   }
   const sitePath = path.join(contentRoot, "site.json");
   const site = JSON.parse(fs.readFileSync(sitePath, "utf8"));
+  if (!Array.isArray(site.categories) || !site.categories.length) throw new Error("site.json: categories must be a non-empty array");
+  const categoryPaths = new Set();
+  for (const category of site.categories) {
+    if (!category || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(category.path ?? "")) throw new Error("site.json: category path must be lowercase kebab-case");
+    if (!category.label?.ko || !category.label?.en) throw new Error(`site.json: category ${category.path} requires ko/en labels`);
+    if (categoryPaths.has(category.path)) throw new Error(`site.json: duplicate category path ${category.path}`);
+    categoryPaths.add(category.path);
+  }
   const posts = [...loadDirectories(), ...loadZips()];
   const ids = new Set();
-  const slugs = new Set();
+  const routes = new Set();
   for (const post of posts) {
     if (ids.has(post.postId)) throw new Error(`duplicate postId: ${post.postId}`);
-    if (slugs.has(post.slug)) throw new Error(`duplicate slug: ${post.slug}`);
-    ids.add(post.postId); slugs.add(post.slug);
+    if (!categoryPaths.has(post.categoryPath)) throw new Error(`${post.postId}: unknown categoryPath ${post.categoryPath}`);
+    const route = `${post.categoryPath}/${post.slug}`;
+    if (routes.has(route)) throw new Error(`duplicate post route: ${route}`);
+    ids.add(post.postId); routes.add(route);
   }
   if (!checkOnly) fs.writeFileSync(path.join(generatedRoot, "index.json"), JSON.stringify({ site, posts }, null, 2));
   return posts.length;

@@ -20,3 +20,8 @@ Run `npm run content:validate` before committing. A post may contain `ko`, `en`,
 
 See the sample in `content/posts/welcome/post.json` for the schema and supported section types.
 
+## Category path
+
+Every post must include a lowercase kebab-case `categoryPath`, for example `"categoryPath": "education"`. It must match one of the category objects in `content/site.json`. The resulting post URL is `/<locale>/<categoryPath>/<slug>`.
+
+The canonical machine-readable definition is [`../content/post.schema.json`](post.schema.json).

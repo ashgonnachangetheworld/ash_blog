@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ash-blog:post-schema:v1",
+  "title": "Ash Blog post",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "postId", "slug", "publishedAt", "author", "categoryPath", "tags", "locales"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "postId": { "$ref": "#/$defs/pathSegment" },
+    "slug": { "$ref": "#/$defs/pathSegment" },
+    "publishedAt": { "type": "string", "format": "date" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "categoryPath": { "$ref": "#/$defs/pathSegment", "description": "Must match one categories[].path value in content/site.json." },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 40 }, "uniqueItems": true, "maxItems": 20 },
+    "featured": { "type": "boolean" },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["src", "alt"],
+      "properties": {
+        "src": { "type": "string", "minLength": 1 },
+        "alt": { "type": "object", "required": ["ko", "en"], "properties": { "ko": { "type": "string" }, "en": { "type": "string" } }, "additionalProperties": false }
+      }
+    },
+    "locales": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": { "ko": { "$ref": "#/$defs/localizedPost" }, "en": { "$ref": "#/$defs/localizedPost" } },
+      "anyOf": [{ "required": ["ko"] }, { "required": ["en"] }]
+    }
+  },
+  "$defs": {
+    "pathSegment": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "localizedPost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "summary", "sections"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "seoDescription": { "type": "string" },
+        "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } }
+      }
+    },
+    "section": {
+      "oneOf": [
+        { "$ref": "#/$defs/textSection" },
+        { "type": "object", "additionalProperties": false, "required": ["type", "level", "text"], "properties": { "type": { "const": "heading" }, "level": { "enum": [2, 3] }, "text": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "src", "alt"], "properties": { "type": { "const": "image" }, "src": { "type": "string" }, "alt": { "type": "string" }, "caption": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "images"], "properties": { "type": { "const": "gallery" }, "images": { "type": "array", "items": { "$ref": "#/$defs/image" }, "minItems": 1 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "items"], "properties": { "type": { "const": "accordion" }, "items": { "type": "array", "items": { "$ref": "#/$defs/titleContent" }, "minItems": 1 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "items"], "properties": { "type": { "const": "tabs" }, "items": { "type": "array", "items": { "$ref": "#/$defs/labelContent" }, "minItems": 1 } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "columns", "rows"], "properties": { "type": { "const": "comparison" }, "columns": { "type": "array", "items": { "type": "string" }, "minItems": 1 }, "rows": { "type": "array", "items": { "type": "array", "items": { "type": "string" } } } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "text"], "properties": { "type": { "const": "callout" }, "tone": { "enum": ["neutral", "accent", "warning"] }, "title": { "type": "string" }, "text": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "text"], "properties": { "type": { "const": "quote" }, "text": { "type": "string" }, "attribution": { "type": "string" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type"], "properties": { "type": { "const": "divider" } } },
+        { "type": "object", "additionalProperties": false, "required": ["type", "label", "href"], "properties": { "type": { "const": "cta" }, "label": { "type": "string" }, "href": { "type": "string", "pattern": "^(https?://|mailto:|tel:|/(?!/))" } } }
+      ]
+    },
+    "textSection": { "type": "object", "additionalProperties": false, "required": ["type", "text"], "properties": { "type": { "enum": ["lead", "paragraph"] }, "text": { "type": "string" } } },
+    "image": { "type": "object", "additionalProperties": false, "required": ["src", "alt"], "properties": { "src": { "type": "string" }, "alt": { "type": "string" }, "caption": { "type": "string" } } },
+    "titleContent": { "type": "object", "additionalProperties": false, "required": ["title", "content"], "properties": { "title": { "type": "string" }, "content": { "type": "string" } } },
+    "labelContent": { "type": "object", "additionalProperties": false, "required": ["label", "content"], "properties": { "label": { "type": "string" }, "content": { "type": "string" } } }
+  }
+}
