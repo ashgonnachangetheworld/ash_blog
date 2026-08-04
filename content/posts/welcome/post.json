@@ -3,8 +3,8 @@
   "postId": "welcome",
   "slug": "welcome",
   "publishedAt": "2026-08-04",
-  "author": "TOPLUS Teacher",
-  "category": "education",
+  "author": "Ash",
+  "categoryPath": "education",
   "tags": ["English", "learning"],
   "featured": true,
   "locales": {
@@ -21,7 +21,7 @@
           { "title": "성장의 기록", "content": "결과뿐 아니라 변화의 과정을 함께 확인합니다." }
         ]},
         { "type": "callout", "tone": "accent", "title": "수업 상담", "text": "학생에게 맞는 학습 방향을 함께 찾아보세요." },
-        { "type": "cta", "label": "상담 문의하기", "href": "mailto:ashsoohyung.kim@gmail.com" }
+        { "type": "cta", "label": "상담 문의하기", "href": "/ko/contact" }
       ]
     },
     "en": {
@@ -37,7 +37,7 @@
           { "title": "Visible growth", "content": "We track the process of change, not only the final result." }
         ]},
         { "type": "callout", "tone": "accent", "title": "Talk with us", "text": "Let’s find a learning direction that fits the student." },
-        { "type": "cta", "label": "Get in touch", "href": "mailto:ashsoohyung.kim@gmail.com" }
+        { "type": "cta", "label": "Get in touch", "href": "/en/contact" }
       ]
     }
   }

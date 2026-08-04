@@ -8,7 +8,7 @@ const basePost = () => ({
   slug: "test-post",
   publishedAt: "2026-08-04",
   author: "Teacher",
-  category: "education",
+  categoryPath: "education",
   tags: [],
   locales: { ko: { title: "제목", summary: "요약", sections: [] } },
 });
@@ -28,9 +28,14 @@ test("rejects unsafe CTA protocols", () => {
   assert.throws(() => validatePost(post, "fixture"), /unsafe CTA URL/);
 });
 
+test("accepts internal CTA paths", () => {
+  const post = basePost();
+  post.locales.ko.sections.push({ type: "cta", label: "Contact", href: "/ko/contact" });
+  assert.doesNotThrow(() => validatePost(post, "fixture"));
+});
+
 test("rejects path traversal and absolute paths", () => {
   assert.throws(() => assertSafeRelative("../secret.txt", "asset"), /unsafe/);
   assert.throws(() => assertSafeRelative("C:\\secret.txt", "asset"), /unsafe/);
   assert.doesNotThrow(() => assertSafeRelative("assets/photo.webp", "asset"));
 });
-

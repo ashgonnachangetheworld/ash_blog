@@ -25,7 +25,18 @@ export function getPost(locale: Locale, slug: string): Post | undefined {
   return getPosts(locale).find((post) => post.slug === slug);
 }
 
+export function getPostByPath(locale: Locale, categoryPath: string, slug: string): Post | undefined {
+  return getPosts(locale).find((post) => post.categoryPath === categoryPath && post.slug === slug);
+}
+
+export function getCategory(pathname: string) {
+  return getContent().site.categories.find((category) => category.path === pathname);
+}
+
+export function postPath(locale: Locale, post: Post) {
+  return `/${locale}/${post.categoryPath}/${post.slug}`;
+}
+
 export function localizedPath(locale: Locale, suffix = "") {
   return `/${locale}${suffix}`;
 }
-

@@ -26,11 +26,16 @@ export interface Post {
   slug: string;
   publishedAt: string;
   author: string;
-  category: string;
+  categoryPath: string;
   tags: string[];
   featured?: boolean;
   cover?: { src: string; alt: Record<Locale, string> };
   locales: Partial<Record<Locale, LocalizedPost>>;
+}
+
+export interface CategoryConfig {
+  path: string;
+  label: Record<Locale, string>;
 }
 
 export interface SiteConfig {
@@ -39,7 +44,7 @@ export interface SiteConfig {
   bio: Record<Locale, string>;
   accentColor: string;
   logo: string;
+  categories: CategoryConfig[];
   socialLinks: { label: string; href: string }[];
   defaultCta: { label: Record<Locale, string>; href: string };
 }
-

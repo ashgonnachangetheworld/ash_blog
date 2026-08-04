@@ -1,6 +1,6 @@
 {
-  "name": "toplus-json-blog",
-  "version": "2.0.0",
+  "name": "ash-blog",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "content:validate": "node scripts/compile-content.mjs --check",

@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: { default: "TOPLUS English", template: "%s · TOPLUS English" },
-  description: "교육 서비스와 수업의 실제 변화를 소개합니다.",
+  title: { default: "Ash Blog", template: "%s · Ash Blog" },
+  description: "Ash의 프로젝트, 교육, 공부와 생각을 기록하는 독립 블로그입니다.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
