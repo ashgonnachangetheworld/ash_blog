@@ -1,4 +1,4 @@
-# TOPLUS JSON Blog
+# Ash Blog
 
 A static-first promotional blog whose source of truth is versioned JSON. It renders Korean and English posts, interactive content sections, search, SEO metadata, RSS, and print-ready pages without a database or CMS.
 
