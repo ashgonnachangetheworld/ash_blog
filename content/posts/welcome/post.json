@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "postId": "welcome",
+  "slug": "welcome",
+  "publishedAt": "2026-08-04",
+  "author": "TOPLUS Teacher",
+  "category": "education",
+  "tags": ["English", "learning"],
+  "featured": true,
+  "locales": {
+    "ko": {
+      "title": "더 나은 배움을 설계하는 방법",
+      "summary": "학생이 스스로 성장하는 수업을 만들기 위해 우리가 중요하게 보는 것들입니다.",
+      "seoDescription": "TOPLUS의 교육 철학과 수업 설계를 소개합니다.",
+      "sections": [
+        { "type": "lead", "text": "좋은 수업은 설명이 끝난 뒤에도 학생 안에서 계속 움직입니다." },
+        { "type": "heading", "level": 2, "text": "수업의 세 가지 기준" },
+        { "type": "accordion", "items": [
+          { "title": "명확한 목표", "content": "오늘 무엇을 배우고 어디에 쓸지 학생이 이해합니다." },
+          { "title": "즉각적인 피드백", "content": "작은 오류를 빠르게 발견하고 다음 행동으로 연결합니다." },
+          { "title": "성장의 기록", "content": "결과뿐 아니라 변화의 과정을 함께 확인합니다." }
+        ]},
+        { "type": "callout", "tone": "accent", "title": "수업 상담", "text": "학생에게 맞는 학습 방향을 함께 찾아보세요." },
+        { "type": "cta", "label": "상담 문의하기", "href": "mailto:ashsoohyung.kim@gmail.com" }
+      ]
+    },
+    "en": {
+      "title": "Designing Better Learning",
+      "summary": "The principles we use to create classes where students can recognize and own their growth.",
+      "seoDescription": "Discover the teaching philosophy and class design behind TOPLUS.",
+      "sections": [
+        { "type": "lead", "text": "A great lesson keeps working inside a student long after the explanation ends." },
+        { "type": "heading", "level": 2, "text": "Three standards for every class" },
+        { "type": "accordion", "items": [
+          { "title": "Clear goals", "content": "Students understand what they are learning and where they can use it." },
+          { "title": "Immediate feedback", "content": "Small errors become clear next steps instead of lasting habits." },
+          { "title": "Visible growth", "content": "We track the process of change, not only the final result." }
+        ]},
+        { "type": "callout", "tone": "accent", "title": "Talk with us", "text": "Let’s find a learning direction that fits the student." },
+        { "type": "cta", "label": "Get in touch", "href": "mailto:ashsoohyung.kim@gmail.com" }
+      ]
+    }
+  }
+}
