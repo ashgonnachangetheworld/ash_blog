@@ -9,7 +9,7 @@ button,input,textarea { font:inherit; }
 .site-header { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line); background:rgba(247,248,250,.75); backdrop-filter:blur(18px); }
 .nav { min-height:70px; display:flex; align-items:center; gap:24px; }
 .brand { display:flex; align-items:center; gap:10px; font-weight:760; letter-spacing:-.02em; margin-right:auto; }
-.brand img { width:34px; height:34px; border-radius:10px; }
+.brand img { display:block; width:102px; height:auto; border-radius:0; }
 .nav-links { display:flex; align-items:center; gap:18px; color:var(--muted); font-size:.92rem; }
 .nav-links a:hover,.text-link:hover { color:var(--accent); }
 .nav-dropdown { position:relative; color:#374151; font-weight:650; }
