@@ -1,19 +1,19 @@
 {
   "name": "Ash Blog",
   "tagline": {
-    "ko": "배움이 달라지는 순간을 기록합니다.",
-    "en": "Stories about moments that change how we learn."
+    "ko": "김수형만세만세만만세.",
+    "en": "Ash manse manse manmanseyyy."
   },
   "bio": {
-    "ko": "교육 서비스와 수업의 실제 변화를 소개하는 독립 공간입니다.",
-    "en": "An independent space for education services and meaningful classroom change."
+    "ko": "아 뭐라하지.",
+    "en": "randomly rambled ramblings."
   },
   "accentColor": "#5b5cf0",
   "logo": "/brand-mark.svg",
   "categories": [
-    { "path": "education", "label": { "ko": "교육", "en": "Education" } },
-    { "path": "projects", "label": { "ko": "프로젝트", "en": "Projects" } },
-    { "path": "notes", "label": { "ko": "생각과 기록", "en": "Notes" } }
+    { "path": "education", "label": { "ko": "고길동", "en": "gogildong" } },
+    { "path": "projects", "label": { "ko": "김둘리", "en": "kimdooli" } },
+    { "path": "notes", "label": { "ko": "니얼굴", "en": "your face" } }
   ],
   "socialLinks": [
     { "label": "Contact", "href": "/contact" }
