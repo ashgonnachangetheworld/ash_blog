@@ -13,7 +13,11 @@ export async function POST(request: Request) {
     const to = process.env.CONTACT_TO_EMAIL;
     if (!apiKey || !to) throw new Error("Email delivery is not configured");
     const response = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.RESEND_FROM_EMAIL ?? "Ash Blog <onboarding@resend.dev>", to: [to], reply_to: data.email, subject: `[Ash Blog] ${data.subject}`, html: `<h2>New Ash Blog inquiry</h2><p><strong>Name:</strong> ${escapeHtml(data.name)}</p><p><strong>Email:</strong> ${escapeHtml(data.email)}</p><p><strong>Contact:</strong> ${escapeHtml(data.phone || "-")}</p><p><strong>Language:</strong> ${escapeHtml(data.locale || "-")}</p><hr><p>${escapeHtml(data.message).replace(/\n/g, "<br>")}</p>` }) });
-    if (!response.ok) throw new Error("Resend rejected the email");
+    if (!response.ok) {
+      const detail = await response.json().catch(() => null) as { message?: string; name?: string } | null;
+      console.error("Resend rejected the email", response.status, detail);
+      throw new Error(detail?.message ?? `Resend rejected the email (HTTP ${response.status})`);
+    }
     return NextResponse.json({ ok: true });
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Failed to send" }, { status: 400 }); }
 }
