@@ -24,4 +24,5 @@ See the sample in `content/posts/welcome/post.json` for the schema and supported
 
 Every post must include a lowercase kebab-case `categoryPath`, for example `"categoryPath": "education"`. It must match one of the category objects in `content/site.json`. The resulting post URL is `/<locale>/<categoryPath>/<slug>`.
 
-The canonical machine-readable definition is [`../content/post.schema.json`](post.schema.json).
+`lib/post-validation.mjs` is the enforced source of truth used by both the build and admin API.
+The human-facing [`post.schema.json`](post.schema.json) must be kept in sync with it by hand.

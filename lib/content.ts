@@ -21,10 +21,6 @@ export function getPosts(locale: Locale): Post[] {
   return getContent().posts.filter((post) => post.locales[locale]).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-export function getPost(locale: Locale, slug: string): Post | undefined {
-  return getPosts(locale).find((post) => post.slug === slug);
-}
-
 export function getPostByPath(locale: Locale, categoryPath: string, slug: string): Post | undefined {
   return getPosts(locale).find((post) => post.categoryPath === categoryPath && post.slug === slug);
 }

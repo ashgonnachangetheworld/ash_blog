@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const item = post.locales[locale]!;
   const languages: Record<string, string> = {};
   for (const other of locales) if (post.locales[other]) languages[other] = postPath(other, post);
-  return { title: item.title, description: item.seoDescription ?? item.summary, alternates: { canonical: postPath(locale, post), languages }, openGraph: { type: "article", title: item.title, description: item.summary, publishedTime: post.publishedAt } };
+  return { title: item.title, description: item.seoDescription ?? item.summary, alternates: { canonical: postPath(locale, post), languages }, openGraph: { type: "article", title: item.title, description: item.summary, publishedTime: post.publishedAt, ...(post.cover ? { images: [{ url: post.cover.src, alt: post.cover.alt[locale] }] } : {}) } };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ locale: string; categoryPath: string; slug: string }> }) {
@@ -30,7 +30,8 @@ export default async function PostPage({ params }: { params: Promise<{ locale: s
   const jsonLd = { "@context": "https://schema.org", "@type": "Article", headline: item.title, description: item.summary, datePublished: post.publishedAt, articleSection: category?.label[locale], author: { "@type": "Person", name: post.author } };
   return <article className="article">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <header className="article-header"><Link className="eyebrow" href={`/${locale}/categories/${categoryPath}`}>{category?.label[locale] ?? categoryPath}</Link><h1>{item.title}</h1><p className="article-summary">{item.summary}</p><p className="post-meta">{post.author} · <time dateTime={post.publishedAt}>{post.publishedAt}</time></p>
+    <header className="article-header"><Link className="eyebrow" href={`/${locale}/categories/${categoryPath}`}>{category?.label[locale] ?? categoryPath}</Link><h1>{item.title}</h1><p className="article-summary">{item.summary}</p>{post.cover && <img className="article-cover" src={post.cover.src} alt={post.cover.alt[locale]} />}<p className="post-meta">{post.author} · <time dateTime={post.publishedAt}>{post.publishedAt}</time></p>
+      {post.tags.length > 0 && <div className="chips article-tags">{post.tags.map((tag) => <Link className="chip" href={`/${locale}/tags/${encodeURIComponent(tag)}`} key={tag}>#{tag}</Link>)}</div>}
       <div className="toolbar"><PrintButton label={printLabel} />{post.locales[other] && <Link className="secondary-button" href={postPath(other, post)}>{other === "ko" ? "한국어" : "English"}</Link>}</div>
     </header>
     <PostRenderer sections={item.sections} />

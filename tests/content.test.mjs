@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertSafeRelative, validatePost } from "../scripts/compile-content.mjs";
+import { assertSafeRelative } from "../scripts/compile-content.mjs";
+import { validatePost } from "../lib/post-validation.mjs";
 
 const basePost = () => ({
   schemaVersion: 1,
@@ -32,6 +33,16 @@ test("accepts internal CTA paths", () => {
   const post = basePost();
   post.locales.ko.sections.push({ type: "cta", label: "Contact", href: "/ko/contact" });
   assert.doesNotThrow(() => validatePost(post, "fixture"));
+});
+
+test("rejects a malformed postId used by edit and delete routes", () => {
+  const post = basePost(); post.postId = "../test";
+  assert.throws(() => validatePost(post, "fixture"), /postId must be lowercase kebab-case/);
+});
+
+test("rejects categories outside the configured list", () => {
+  assert.throws(() => validatePost(basePost(), "fixture", ["projects"]), /unknown categoryPath/);
+  assert.doesNotThrow(() => validatePost(basePost(), "fixture", ["education"]));
 });
 
 test("rejects path traversal and absolute paths", () => {
